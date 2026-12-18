@@ -1,0 +1,33 @@
+{
+  "id": "crunchy-salmon",
+  "title": "Crunchy Salmon",
+  "headline": null,
+  "description": null,
+  "source": {
+    "publication": "Parents (www.parents.com) Recipe Center",
+    "date": "© 2011 Meredith Corporation",
+    "page": null,
+    "author": null,
+    "url": "www.parents.com",
+    "image": "Crunchy Salmon.jpeg",
+    "original_image": "IMG_3343.jpeg",
+    "completeness": "complete"
+  },
+  "meta": {
+    "yield": "Makes: 4 servings"
+  },
+  "ingredients": [
+    "2 tablespoons honey mustard",
+    "4 4 oz. salmon fillets",
+    "1 can (2.8 ounces) french-fried onions",
+    "4 cups spinach leaves"
+  ],
+  "steps": [
+    {
+      "text": "Brush honey mustard on top of salmon fillets. Top with canned french-fried onions. Bake salmon on a foil-lined baking pan at 350°F for 12 to 14 minutes. Place spinach leaves in a large glass bowl and microwave 1 minute (or serve fresh). Serve salmon on top of spinach."
+    }
+  ],
+  "nutrition": "Servings Per Recipe 4 servingsCalories358, Total Fat (g)23, Carbohydrate (g)11, Protein (g)23, Percent Daily Values are based on a 2,000 calorie diet",
+  "notes": [],
+  "schema_version": 1
+}

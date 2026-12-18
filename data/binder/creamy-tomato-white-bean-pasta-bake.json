@@ -1,0 +1,49 @@
+{
+  "id": "creamy-tomato-white-bean-pasta-bake",
+  "title": "Creamy Tomato-White Bean Pasta Bake",
+  "headline": null,
+  "description": "A casserole of cheesy baked pasta hits all the comfort food buttons. The pasta goes in dry, right from the box—speeding up prep and leaving you with fewer pots to wash! Make this even heartier by adding a cup of chopped cooked chicken or sliced cooked Italian sausage when you add the pasta.",
+  "source": {
+    "publication": null,
+    "date": null,
+    "page": null,
+    "author": null,
+    "url": null,
+    "image": "Creamy Tomato-White Bean Pasta Bake.jpeg",
+    "original_image": "IMG_3336.jpeg",
+    "completeness": "complete"
+  },
+  "meta": {
+    "servings": "6"
+  },
+  "ingredients": [
+    "2 (14.5-oz) cans Italian-style diced tomatoes",
+    "1 (14.5-oz) can cannellini beans, drained and rinsed",
+    "2 cups whole milk",
+    "4 garlic cloves chopped",
+    "¼ tsp salt",
+    "¼ tsp pepper",
+    "½ cup grated Parmesan cheese",
+    "8 oz penne pasta",
+    "1½ cups shredded mozzarella cheese"
+  ],
+  "steps": [
+    {
+      "text": "Preheat oven to 400°F."
+    },
+    {
+      "text": "In a 2½-qt casserole dish coated with cooking spray, stir together tomatoes, cannellini beans, milk, garlic, salt, pepper and Parmesan cheese. Stir in pasta (make sure it is fully submerged in liquid). Top with mozzarella cheese."
+    },
+    {
+      "text": "Cover with foil and bake 45 minutes, until pasta is tender. Remove foil; bake about 5 minutes, until cheese is browned."
+    }
+  ],
+  "nutrition": "Per serving: 382 cal, 11g fat, 29mg chol, 21g prot, 49g carbs, 10g sugar, 5g fiber, 801mg sodium.",
+  "notes": [
+    {
+      "type": "transcriber",
+      "text": "Website printout; the publication name is not visible on the page."
+    }
+  ],
+  "schema_version": 1
+}

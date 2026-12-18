@@ -1,0 +1,65 @@
+{
+  "id": "skinny-chicken-enchilada-casserole",
+  "title": "Skinny Chicken Enchilada Casserole",
+  "headline": null,
+  "description": "This is a Mexican twist on your standard casserole dish.  It also doubles easily to feed larger groups by adding an additional “layer”.",
+  "source": {
+    "publication": "Skinny Mom (skinnymom.com)",
+    "date": "June 13, 2012",
+    "page": null,
+    "author": "Teresa Johns \"Motivated Mama\"",
+    "url": "http://skinnymom.com",
+    "image": "Skinny Chicken Enchilada Casserole.jpeg",
+    "original_image": "IMG_3340.jpeg",
+    "completeness": "complete"
+  },
+  "meta": {
+    "servings": "6"
+  },
+  "ingredients": [
+    "1.5 lbs chicken – cooked and chopped or shredded",
+    "1 can enchilada sauce",
+    "1/2 can corn",
+    "1/2 can black beans – rinsed",
+    "1/2 cup chopped onions",
+    "4 Lo-Carb Tortillas",
+    "1.5 cups shredded cheese"
+  ],
+  "steps": [
+    {
+      "text": "Pour a thin layer of enchilada sauce in the bottom of a baking dish – top with two tortillas – and then another thin layer of enchilada sauce. Use a spoon to make sure all of each tortilla is coated with sauce."
+    },
+    {
+      "text": "Evenly distribute your cooked chicken on top of the tortillas."
+    },
+    {
+      "text": "Mix together beans, corn, and rice.",
+      "aside": "(Since this recipe takes a half can of beans and corn I usually double this mixture and use the entire can of each with 1 cup onion and freeze half to use in future “Mexican” dishes!)"
+    },
+    {
+      "text": "Spread the bean mixture over the chicken layer"
+    },
+    {
+      "text": "Layer 3/4 cup of cheese on top of chicken and beans"
+    },
+    {
+      "text": "Top with two more tortillas, and another layer of enchilada sauce."
+    },
+    {
+      "text": "",
+      "aside": "*If you are doubling the recipe – start over with chicken, beans, cheese... then:",
+      "unnumbered": true
+    },
+    {
+      "text": "Top with remaining cheese and bake at 350 degrees F for 30 minutes."
+    }
+  ],
+  "nutrition": "Servings Per Recipe: 6\nAmount Per Serving: Calories: 326; Total Fat: 13g; Total Carbs: 20g; Dietary Fiber: 7g; Protein: 36g; Sugar 3g\nWW Points Plus: 8",
+  "notes": [
+    {
+      "type": "transcriber",
+      "text": "The directions say “Mix together beans, corn, and rice,” but rice is not in the source’s ingredient list."
+    }
+  ],
+  "schema_version": 1
+}

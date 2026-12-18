@@ -145,6 +145,8 @@ a { color: var(--accent); }
 #home a.item{display:flex;flex-direction:column;gap:2px;padding:14px 16px;min-height:60px;background:var(--card);border-radius:16px;text-decoration:none;color:inherit;box-shadow:0 1px 2px #0001}
 #home a.item span{font-size:.72rem;color:var(--accent);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 #home a.item b{font-size:1.05rem}
+#home #added{margin-bottom:8px}
+h2.sec{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 2px 8px}
 body.home #recipe,body.home .actions,body.home .appbar .rb{display:none!important}
 body:not(.home) #home{display:none}
 .homeacts{display:flex;gap:10px;margin:4px 0 14px}.homeacts .btn{max-width:none;text-decoration:none}
@@ -168,8 +170,8 @@ body:not(.home) #home{display:none}
 </header>
 
 <section id="home" class="wrap"><div class="kicker">Recipe binder</div><h1>Recipes</h1>
-<div class="homeacts"><a class="btn" href="pdfs/all-recipes.pdf" download="All recipes.pdf"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>All as PDF</a></div>
-<div id="added-wrap" hidden><div id="added"></div></div>
+<div class="homeacts"><a class="btn primary" href="add.html"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Add a recipe</a><a class="btn" href="pdfs/all-recipes.pdf" download="All recipes.pdf"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>All as PDF</a></div>
+<div id="added-wrap" hidden><h2 class="sec">Added from photos</h2><div class="list" id="added"></div><h2 class="sec">From the binder</h2></div>
 <div class="list" id="list"></div></section>
 <div id="recipe"><main class="wrap">
   <div class="kicker" id="kicker"></div>
@@ -308,7 +310,7 @@ function openRecipe(r) {
     `<dl class="kv">${rows || '<dt>Publication</dt><dd>Not named on the original</dd>'}</dl>` + tn.map(noteHtml).join('') +
     (r._added ? (r.source.asset_ids || []).map(id => `<img class="srcimg" loading="lazy" src="/_blob/${esc(id)}" alt="Photo of the original recipe">`).join('') +
       `<div id="delwrap"><button class="btn" style="margin-top:12px;max-width:none;width:100%" onclick="askDelete()">Remove this recipe</button></div>`
-      : `<img class="srcimg" loading="lazy" src="originals/${esc(r.id)}.jpg" alt="Photo of the original recipe">`));
+      : (S.photos || [`originals/${r.id}.jpg`]).map(p => `<img class="srcimg" loading="lazy" src="${esc(p)}" alt="Photo of the original recipe">`).join('')));
   $('extras').innerHTML = ex;
   const ta = $('mynotes'); ta.value = store.get('notes', ''); ta.addEventListener('input', () => store.set('notes', ta.value));
   setView(store.get('view', 'ingredients'));
@@ -322,6 +324,7 @@ function route() {
 addEventListener('hashchange', route);
 addEventListener('scroll', () => $('appbar').classList.toggle('scrolled', scrollY > 90), { passive: true });
 
+ADDED = BUILTIN.filter(r => r.added_at); BUILTIN.splice(0, BUILTIN.length, ...BUILTIN.filter(r => !r.added_at)); renderList();
 window.toast = msg => { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 3500); };
 window.pdfThis = () => { const a = document.createElement('a'); a.href = 'pdfs/' + R.id + '.pdf'; a.download = R.title + '.pdf'; document.body.appendChild(a); a.click(); a.remove(); };
 window.shareCard = async () => {

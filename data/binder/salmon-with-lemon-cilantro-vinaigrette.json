@@ -1,0 +1,50 @@
+{
+  "id": "salmon-with-lemon-cilantro-vinaigrette",
+  "title": "Salmon with Lemon-Cilantro Vinaigrette",
+  "headline": "Week 4 · Monday",
+  "description": null,
+  "source": {
+    "publication": null,
+    "date": null,
+    "page": null,
+    "author": null,
+    "url": null,
+    "image": "Salmon with Lemon-Cilantro Vinaigrette.jpeg",
+    "original_image": "IMG_3345.jpeg",
+    "completeness": "partial-page"
+  },
+  "meta": {
+    "hands_on_time": "15 minutes",
+    "total_time": "15 minutes",
+    "servings": "4"
+  },
+  "ingredients": [
+    "1 10-ounce box couscous (1½ cups)",
+    "3 tablespoons olive oil",
+    "1 1¼-pound piece skinless salmon fillet, cut into 4 portions",
+    "½ teaspoon paprika",
+    "Kosher salt and black pepper",
+    "½ cup fresh cilantro, chopped",
+    "4 scallions, thinly sliced",
+    "2 tablespoons fresh lemon juice"
+  ],
+  "steps": [
+    {
+      "text": "Cook the couscous according to the package directions."
+    },
+    {
+      "text": "Meanwhile, heat 1 tablespoon of the oil in a large nonstick skillet over medium-high heat. Season the salmon with the paprika, ½ teaspoon salt, and ¼ teaspoon pepper and cook until opaque throughout, 3 to 4 minutes per side."
+    },
+    {
+      "text": "Meanwhile, in a small bowl, combine the cilantro, scallions, lemon juice, the remaining 2 tablespoons of oil, and ¼ teaspoon each salt and pepper. Drizzle over the salmon and couscous."
+    }
+  ],
+  "nutrition": null,
+  "notes": [
+    {
+      "type": "transcriber",
+      "text": "Taken from a “Week 4” meal-plan page; the publication is not named. This recipe is complete. The same page also shows the Week 4 shopping list and the start of a Tuesday recipe (“Chicken … Spinach … Mushroo…”) that is cut off at the edge, so that one is not transcribed."
+    }
+  ],
+  "schema_version": 1
+}

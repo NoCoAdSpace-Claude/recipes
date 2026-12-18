@@ -1,0 +1,55 @@
+{
+  "id": "beef-taco-pie",
+  "title": "Beef Taco Pie",
+  "headline": "Delicious Every Day",
+  "description": "A dash of cinnamon adds unexpected flavor to this crowd-friendly riff on a taco.",
+  "source": {
+    "publication": "Better Homes and Gardens",
+    "date": "April 2014",
+    "page": "142",
+    "author": null,
+    "url": "BHG.com/TacoPie",
+    "image": "Beef Taco Pie.jpeg",
+    "original_image": "IMG_3339.jpeg",
+    "completeness": "complete"
+  },
+  "meta": {
+    "total_time": "45 min. (start to finish)",
+    "yield": "Makes 6 servings"
+  },
+  "ingredients": [
+    "1 14½-oz. can diced tomatoes",
+    "6 6-inch flour tortillas",
+    "12 oz. lean ground beef",
+    "1 small onion, chopped",
+    "1 red or green sweet pepper, chopped",
+    "1 tsp. chili powder",
+    "¼ tsp. ground cinnamon",
+    "4 oz. cheddar cheese, shredded"
+  ],
+  "steps": [
+    {
+      "text": "Preheat oven to 400°F. Brush a 9-inch pie plate with olive oil. Spread a large spoonful of tomatoes on the bottom of the pie plate. Arrange 4 of the tortillas on top of the tomatoes and up the sides of the plate, overlapping as necessary. Set aside."
+    },
+    {
+      "text": "In a large skillet cook beef, onion, and sweet pepper over medium-high heat until browned; drain off fat. Add chili powder and cinnamon; cook and stir 1 minute. Stir in about half the remaining tomatoes. Bring to boiling; reduce heat. Cook, uncovered, 2 minutes. Spoon over tortillas in plate. Cut remaining tortillas into large strips. Layer tortilla strips and cheese over beef mixture. Top with remaining diced tomatoes."
+    },
+    {
+      "text": "Bake, uncovered, 20 to 25 minutes or until tortillas are lightly browned. Let stand 5 minutes. Cut into wedges to serve. Top with cilantro, if desired. Makes 6 servings."
+    }
+  ],
+  "nutrition": "EACH SERVING 279 cal, 15 g fat, 56 mg chol, 462 mg sodium, 18 g carb, 2 g fiber, 18 g pro.",
+  "notes": [
+    {
+      "type": "source",
+      "label": "Cool Topper",
+      "text": "Add a dollop of sour cream or guacamole."
+    },
+    {
+      "type": "source",
+      "label": "Watch and make",
+      "text": "See the layering and step-by-step for this recipe. BHG.com/TacoPie"
+    }
+  ],
+  "schema_version": 1
+}
