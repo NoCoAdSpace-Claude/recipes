@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b5523b">
+<title>Recipes</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Recipes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root {
+  --accent: #b5523b; --accent-soft: #fbf1ea; --ink: #2b2622; --muted: #6f625a; --line: #eadfd6;
+  --bg: #faf7f4; --card: #fff; --hw: #1d3f78; --hw-bg: #eef4fc;
+  --fs: 18px;                       /* base reading size; A-/A+ adjusts this */
+  --tap: 48px;                      /* minimum touch target */
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #f2ebe5; --muted: #b9aca3; --line: #3a322d; --bg: #1b1715; --card: #24201d; --accent-soft: #3a2620; --hw: #a9c6f5; --hw-bg: #1f2a3a; }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { font-size: var(--fs); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+button { font: inherit; color: inherit; }
+
+/* ---------- top app bar ---------- */
+.appbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 4px;
+  padding: calc(env(safe-area-inset-top) + 6px) 8px 6px; background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.appbar .title { flex: 1; font-weight: 700; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transition: opacity .2s; }
+.appbar.scrolled .title { opacity: 1; }
+.iconbtn { min-width: var(--tap); height: var(--tap); border: 0; background: none; border-radius: 12px; display: grid; place-items: center; cursor: pointer; }
+.iconbtn:active { background: var(--accent-soft); }
+.iconbtn svg { width: 24px; height: 24px; stroke: var(--ink); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.iconbtn.on svg { stroke: var(--accent); }
+.fontbtn { font-weight: 700; font-size: 0.85rem; }
+
+/* ---------- hero ---------- */
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 18px calc(env(safe-area-inset-bottom) + 96px); }
+.kicker { margin-top: 18px; color: var(--accent); font-size: 0.75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+h1 { font-family: Georgia, "Times New Roman", serif; font-size: 1.85rem; line-height: 1.15; margin: 4px 0 10px; }
+.desc { color: var(--muted); font-family: Georgia, serif; font-style: italic; margin: 0 0 12px; }
+.desc.clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.more { border: 0; background: none; color: var(--accent); font-weight: 600; padding: 0; min-height: 32px; cursor: pointer; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px; }
+.chip { background: var(--accent-soft); border-radius: 999px; padding: 6px 12px; font-size: 0.85rem; }
+.chip b { color: var(--accent); font-size: 0.7rem; letter-spacing: .08em; text-transform: uppercase; margin-right: 4px; }
+
+/* ---------- segmented control (phone) ---------- */
+.seg { position: sticky; top: calc(env(safe-area-inset-top) + 61px); z-index: 15; display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4px; padding: 4px; margin: 0 -2px 16px; background: var(--line); border-radius: 14px; }
+.seg button { min-height: 44px; border: 0; border-radius: 11px; background: transparent; font-weight: 700; cursor: pointer; }
+.seg button[aria-selected="true"] { background: var(--card); color: var(--accent); box-shadow: 0 1px 3px #0002; }
+.seg .count { font-weight: 500; color: var(--muted); font-size: .8rem; margin-left: 4px; }
+
+/* ---------- panels ---------- */
+.panel { background: var(--card); border-radius: 18px; padding: 6px 16px 14px; box-shadow: 0 1px 2px #0001; }
+.panel h2 { font-size: 0.8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 14px 0 6px; display: flex; justify-content: space-between; align-items: center; }
+.panel h2 .reset { font-size: .75rem; letter-spacing: 0; text-transform: none; color: var(--muted); border: 0; background: none; min-height: 36px; cursor: pointer; }
+ul.ings { list-style: none; margin: 0; padding: 0; }
+ul.ings li { display: flex; gap: 14px; align-items: flex-start; min-height: var(--tap); padding: 10px 2px; border-bottom: 1px solid var(--line); cursor: pointer; user-select: none; }
+ul.ings li:last-child { border-bottom: 0; }
+.box { flex: 0 0 26px; height: 26px; border: 2px solid #c4b0a2; border-radius: 7px; margin-top: 1px; display: grid; place-items: center; }
+li.done .box { background: var(--accent); border-color: var(--accent); }
+li.done .box::after { content: ""; width: 7px; height: 13px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg) translate(-1px,-2px); }
+li.done .txt { color: var(--muted); text-decoration: line-through; text-decoration-color: #c4b0a2; }
+
+ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+ol.steps li { position: relative; padding: 14px 2px 14px 52px; border-bottom: 1px solid var(--line); cursor: pointer; }
+ol.steps li:last-child { border-bottom: 0; }
+ol.steps li.num { counter-increment: s; }
+ol.steps li.num::before { content: counter(s); position: absolute; left: 0; top: 14px; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--accent); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: .9rem; }
+ol.steps li.done { color: var(--muted); }
+ol.steps li.done::before { background: #9bb37a; content: "✓"; }
+ol.steps li.current { background: var(--accent-soft); border-radius: 12px; }
+.slabel { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.aside { font-style: italic; color: var(--muted); }
+.hint { color: var(--muted); font-size: .78rem; margin: 6px 2px 0; }
+
+/* ---------- optional views (disclosures) ---------- */
+.extras { margin-top: 18px; display: grid; gap: 10px; }
+details { background: var(--card); border-radius: 16px; box-shadow: 0 1px 2px #0001; overflow: hidden; }
+summary { list-style: none; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 16px; font-weight: 700; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+summary .ic { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); font-size: 1rem; }
+summary .badge { margin-left: auto; font-weight: 500; font-size: .75rem; color: var(--muted); }
+summary::after { content: ""; width: 9px; height: 9px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); margin: -4px 4px 0 6px; transition: transform .2s; }
+details[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.dbody { padding: 0 16px 16px; }
+.note { border-radius: 12px; padding: 10px 12px; margin-top: 8px; }
+.note .lbl { display: block; font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 2px; }
+.note.handwritten { background: var(--hw-bg); color: var(--hw); }
+.note.handwritten .t { font-family: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive; font-size: 1.15rem; }
+.note.source { background: var(--accent-soft); }
+.note.source .lbl { color: var(--accent); }
+.note.transcriber { border-left: 3px solid var(--line); border-radius: 0; color: var(--muted); font-size: .85rem; }
+textarea { width: 100%; min-height: 110px; margin-top: 10px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font: inherit; background: var(--bg); color: var(--ink); }
+.srcimg { width: 100%; border-radius: 12px; margin-top: 10px; display: block; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: .9rem; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; word-break: break-word; }
+a { color: var(--accent); }
+
+/* ---------- bottom action bar ---------- */
+.actions { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; gap: 10px; justify-content: center;
+  padding: 10px 16px calc(env(safe-area-inset-bottom) + 10px); background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px); border-top: 1px solid var(--line); }
+.btn { flex: 1; max-width: 260px; min-height: 52px; border-radius: 14px; border: 1.5px solid var(--accent); background: var(--card);
+  color: var(--accent); font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+.btn { white-space: nowrap; }
+@media (max-width: 819px) { .view-steps .btn.pdf { flex: 0 0 56px; } .view-steps .btn.pdf .lbl { display: none; } }
+.btn.primary { background: var(--accent); color: #fff; }
+.btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- bottom sheet: ingredient peek while on Steps ---------- */
+.sheet-bg { position: fixed; inset: 0; background: #0006; z-index: 30; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 31; max-height: 70vh; overflow: auto; background: var(--card);
+  border-radius: 20px 20px 0 0; padding: 8px 18px calc(env(safe-area-inset-bottom) + 18px); transform: translateY(105%); transition: transform .25s; }
+.sheet::before { content: ""; display: block; width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 4px auto 8px; }
+.open .sheet-bg { opacity: 1; pointer-events: auto; }
+.open .sheet { transform: none; }
+.peek { display: none; }
+
+/* ---------- layouts ---------- */
+.view-ingredients #panel-steps, .view-steps #panel-ingredients { display: none; }
+.view-steps .peek { display: inline-flex; }
+@media (min-width: 820px) {        /* tablet / landscape: side by side, no tabs */
+  :root { --fs: 19px; }
+  .seg, .peek { display: none !important; }
+  .cols { display: grid; grid-template-columns: minmax(280px, 38%) 1fr; gap: 20px; align-items: start; }
+  #panel-ingredients, #panel-steps { display: block !important; }
+  #panel-ingredients { position: sticky; top: 80px; max-height: calc(100vh - 180px); overflow: auto; }
+  h1 { font-size: 2.3rem; }
+}
+@media print { .appbar, .seg, .actions, .extras, .peek { display: none !important; } #panel-ingredients, #panel-steps { display: block !important; } }
+</style>
+
+<style>
+[hidden]{display:none!important}
+#home .list{display:grid;gap:10px;margin:8px 0 40px}
+#home a.item{display:flex;flex-direction:column;gap:2px;padding:14px 16px;min-height:60px;background:var(--card);border-radius:16px;text-decoration:none;color:inherit;box-shadow:0 1px 2px #0001}
+#home a.item span{font-size:.72rem;color:var(--accent);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+#home a.item b{font-size:1.05rem}
+body.home #recipe,body.home .actions,body.home .appbar .rb{display:none!important}
+body:not(.home) #home{display:none}
+.homeacts{display:flex;gap:10px;margin:4px 0 14px}.homeacts .btn{max-width:none;text-decoration:none}
+#toast{position:fixed;left:50%;width:max-content;bottom:90px;transform:translateX(-50%);background:#2b2622;color:#fff;padding:12px 18px;border-radius:12px;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+#toast.show{opacity:1}
+.viewer{position:fixed;inset:0;z-index:40;background:#000d;display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.viewer.show{display:flex}
+.viewer img{max-width:100%;max-height:78vh;border-radius:6px;background:#fff}
+.viewer p{color:#fff;text-align:center;margin:12px 8px;font-size:.9rem}
+.viewer button{min-height:48px;padding:0 24px;border-radius:14px;border:0;background:#fff;color:#2b2622;font-weight:700}
+</style></head>
+<body class="home">
+<header class="appbar" id="appbar">
+  <button class="iconbtn rb" aria-label="Back to recipes" onclick="location.hash=''">
+    <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <div class="title" id="bar-title"></div>
+  <button class="iconbtn fontbtn rb" aria-label="Smaller text" onclick="fontStep(-1)">A−</button>
+  <button class="iconbtn fontbtn rb" aria-label="Larger text" onclick="fontStep(1)">A+</button>
+  <button class="iconbtn rb" id="wake" aria-label="Keep screen on while cooking" onclick="toggleWake()">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</header>
+
+<section id="home" class="wrap"><div class="kicker">Recipe binder</div><h1>Recipes</h1>
+<div class="homeacts"><a class="btn" href="pdfs/all-recipes.pdf" download="All recipes.pdf"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>All as PDF</a></div>
+<div id="added-wrap" hidden><div id="added"></div></div>
+<div class="list" id="list"></div></section>
+<div id="recipe"><main class="wrap">
+  <div class="kicker" id="kicker"></div>
+  <h1 id="title"></h1>
+  <p class="desc clamp" id="desc"></p>
+  <button class="more" id="more" hidden onclick="toggleDesc()">Read more</button>
+  <div class="chips" id="chips"></div>
+
+  <nav class="seg" role="tablist" aria-label="Recipe sections">
+    <button role="tab" id="tab-ingredients" aria-selected="true" onclick="show('ingredients')">Ingredients<span class="count" id="ing-count"></span></button>
+    <button role="tab" id="tab-steps" aria-selected="false" onclick="show('steps')">Steps<span class="count" id="step-count"></span></button>
+  </nav>
+
+  <div class="cols">
+    <section class="panel" id="panel-ingredients" role="tabpanel">
+      <h2>Ingredients <button class="reset" onclick="resetChecks('ing')">Clear</button></h2>
+      <ul class="ings" id="ings"></ul>
+      <p class="hint">Tap an ingredient to tick it off as you gather it.</p>
+    </section>
+    <section class="panel" id="panel-steps" role="tabpanel">
+      <h2>Step by step <button class="reset" onclick="resetChecks('step')">Clear</button></h2>
+      <ol class="steps" id="steps"></ol>
+      <p class="hint">Tap a step when it's done. The next one is highlighted.</p>
+    </section>
+  </div>
+
+  <div class="extras" id="extras"></div>
+</main></div>
+
+<div class="actions">
+  <button class="btn peek" onclick="sheet(true)"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Ingredients</button>
+  <button class="btn pdf" id="pdfbtn" aria-label="Download PDF" onclick="pdfThis()"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span class="lbl">PDF</span></button>
+  <button class="btn primary" onclick="shareCard()"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Share recipe</button>
+</div>
+
+<div id="sheetwrap">
+  <div class="sheet-bg" onclick="sheet(false)"></div>
+  <div class="sheet" role="dialog" aria-label="Ingredients"><h2 style="color:var(--accent);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase">Ingredients</h2><ul class="ings" id="ings-peek"></ul></div>
+</div>
+
+<div id="toast" role="status"></div><div class="viewer" id="viewer"><img id="vimg" alt="Recipe card"><p>Press and hold the card, then choose Save to Photos (or Add to Photos).</p><button onclick="viewer(false)">Done</button></div><script type="application/json" id="all">[{"id": "pumpkin-penne", "title": "Pumpkin Penne", "headline": "Pump Up Your Pasta", "description": "Thanks to canned pumpkin, this pasta dish gives the kiddos two servings of veggies. But keep that to yourself.", "source": {"publication": "Parents", "date": "November 2009", "page": "100", "author": null, "url": null, "image": "Pumpkin Penne.jpeg", "original_image": "IMG_3335.jpeg", "completeness": "complete"}, "meta": {"yield": "Makes 6 cups"}, "ingredients": ["1 12-oz. box whole-wheat penne", "1 Tbs. olive oil", "1 shallot, finely chopped", "1½ cups low-sodium chicken broth", "½ cup fat-free evaporated milk", "1 15-oz. can pumpkin", "½ tsp. pumpkin-pie spice", "¼ tsp. salt", "¼ tsp. pepper", "Fresh parsley, chopped", "1½ oz. Parmesan cheese, grated"], "steps": [{"label": "10 minutes", "text": "Cook pasta according to package directions. Drain and return to pot, covering to keep warm."}, {"label": "8 minutes", "text": "Meanwhile, in a saucepan, heat oil on medium. Add shallots; cook and stir until tender, about 3 minutes. Whisk in broth, evaporated milk, pumpkin, spice, salt, and pepper. Bring to a boil; reduce heat to low. Simmer, uncovered, for 4 minutes, stirring occasionally."}, {"label": "2 minutes", "text": "Toss pasta with sauce. Spoon into bowls and top with parsley and cheese. Makes 6 cups."}], "nutrition": "Nutrition per cup 308 calories; 13g protein; 6g fat (2g sat. fat); 51g carbs; 2g fiber; 188mg calcium; 3mg iron; 287mg sodium.", "notes": [{"type": "handwritten", "text": "- mushrooms"}], "schema_version": 1}, {"id": "creamy-tomato-white-bean-pasta-bake", "title": "Creamy Tomato-White Bean Pasta Bake", "headline": null, "description": "A casserole of cheesy baked pasta hits all the comfort food buttons. The pasta goes in dry, right from the box—speeding up prep and leaving you with fewer pots to wash! Make this even heartier by adding a cup of chopped cooked chicken or sliced cooked Italian sausage when you add the pasta.", "source": {"publication": null, "date": null, "page": null, "author": null, "url": null, "image": "Creamy Tomato-White Bean Pasta Bake.jpeg", "original_image": "IMG_3336.jpeg", "completeness": "complete"}, "meta": {"servings": "6"}, "ingredients": ["2 (14.5-oz) cans Italian-style diced tomatoes", "1 (14.5-oz) can cannellini beans, drained and rinsed", "2 cups whole milk", "4 garlic cloves chopped", "¼ tsp salt", "¼ tsp pepper", "½ cup grated Parmesan cheese", "8 oz penne pasta", "1½ cups shredded mozzarella cheese"], "steps": [{"text": "Preheat oven to 400°F."}, {"text": "In a 2½-qt casserole dish coated with cooking spray, stir together tomatoes, cannellini beans, milk, garlic, salt, pepper and Parmesan cheese. Stir in pasta (make sure it is fully submerged in liquid). Top with mozzarella cheese."}, {"text": "Cover with foil and bake 45 minutes, until pasta is tender. Remove foil; bake about 5 minutes, until cheese is browned."}], "nutrition": "Per serving: 382 cal, 11g fat, 29mg chol, 21g prot, 49g carbs, 10g sugar, 5g fiber, 801mg sodium.", "notes": [{"type": "transcriber", "text": "Website printout; the publication name is not visible on the page."}], "schema_version": 1}, {"id": "one-pot-zucchini-basil-pasta", "title": "One-Pot Zucchini-Basil Pasta", "headline": null, "description": "This no-colander-necessary, one-pot pasta method isn’t a gimmick: Cooking the noodles in just enough seasoned stock means they’re done in the same amount of time it takes the liquid to reduce into a concentrated, extra flavorful sauce. Mascarpone makes it silky, though crème fraîche or even softened cream cheese would be solid substitutes. While the pasta cooks, make a quick gremolata of chopped parsley, salted almonds and basil, which adds brightness and texture to the finished dish. Though this pasta comes together quickly, it requires more attention than some: Be sure to stir frequently so the noodles cook evenly, and add a splash of water toward the end of cooking, as needed, so they stay saucy.", "source": {"publication": "NYT Cooking", "date": null, "page": null, "author": "Alexa Weibel", "url": "https://cooking.nytimes.com/recipes/1020395-one-pot-zucchini-bas…", "image": "One-Pot Zucchini-Basil Pasta.jpeg", "original_image": "IMG_3337.jpeg", "completeness": "complete"}, "meta": {"yield": "4 servings", "total_time": "20 minutes"}, "ingredients": ["2 ¾ cups vegetable stock", "12 ounces medium pasta shells", "2 medium zucchini (about 14 ounces total), trimmed and cut into 1/2-inch cubes", "4 ounces mascarpone, crème fraîche or softened cream cheese", "1 large garlic clove, finely chopped", "⅓ packed cup thinly sliced basil", "Kosher salt and black pepper", "3 tablespoons chopped roasted salted almonds", "3 tablespoons chopped Italian parsley"], "steps": [{"text": "In a large, deep 12-inch skillet, bring stock to a boil over high heat. Once stock boils, stir in pasta, zucchini, mascarpone, garlic and half the basil; season generously with salt and pepper and reduce the heat to medium-high. Cook, stirring frequently, until pasta is tender and liquid is reduced until thickened and creamy, 12 to 13 minutes, adding a splash of water during the last few minutes of cooking if needed to moisten. Season to taste with salt and pepper."}, {"text": "Meanwhile, prepare the gremolata: Chop almonds and parsley with remaining basil until finely chopped and combined; season with salt and pepper."}, {"text": "Divide pasta among shallow bowls. Sprinkle with gremolata and serve immediately."}], "nutrition": null, "notes": [{"type": "transcriber", "text": "The web address is cut off at the edge of the printout."}], "schema_version": 1}, {"id": "pasta-with-sugar-snap-peas-feta-mint", "title": "Pasta With Sugar Snap Peas, Feta & Mint", "headline": "Dinner: done!", "description": "These any-night dinners may feel fancy, but they come together super quick. Even better? They’re sure to please the whole crowd.", "source": {"publication": "Parenting (family{table})", "date": "June 2010", "page": "68", "author": "Laraine Perri", "url": null, "image": "Pasta With Sugar Snap Peas, Feta & Mint.jpeg", "original_image": "IMG_3338.jpeg", "completeness": "complete"}, "meta": {"prep_time": "15 minutes", "total_time": "35 minutes", "servings": "4"}, "ingredients": ["8 oz penne pasta", "8 oz sugar snap peas, trimmed", "2 Tbsp olive oil", "1 Tbsp unsalted butter", "2 cloves garlic, minced", "Zest of 1 lemon", "1 Tbsp lemon juice", "½ tsp salt", "¼ tsp black pepper", "2 oz crumbled feta cheese", "2 Tbsp chopped fresh mint", "Red pepper flakes (optional)"], "steps": [{"text": "Bring a large pot of water to a boil. Add the pasta, and cook according to package directions. Add the peas 3 minutes before the pasta is ready. Drain."}, {"text": "In the same pan, heat the oil and butter over medium heat. Add the garlic and lemon zest, and sauté 1 minute (if the garlic begins to color, take the pan off the heat). Stir in the lemon juice, salt, and pepper. Quickly add back the drained pasta and peas, tossing well to combine."}, {"text": "Add the feta, mint, red pepper flakes (if desired), and more black pepper to taste, and stir gently to combine."}], "nutrition": null, "notes": [{"type": "source", "label": "Ideas for picky eaters", "text": "Leave out the sugar snaps and mint for a cheesy, lemony pasta your kid will probably dig into. Serve the peas with some dressing for dipping while you’re prepping the meal."}, {"type": "handwritten", "text": "350 calories/serving"}], "schema_version": 1}, {"id": "beef-taco-pie", "title": "Beef Taco Pie", "headline": "Delicious Every Day", "description": "A dash of cinnamon adds unexpected flavor to this crowd-friendly riff on a taco.", "source": {"publication": "Better Homes and Gardens", "date": "April 2014", "page": "142", "author": null, "url": "BHG.com/TacoPie", "image": "Beef Taco Pie.jpeg", "original_image": "IMG_3339.jpeg", "completeness": "complete"}, "meta": {"total_time": "45 min. (start to finish)", "yield": "Makes 6 servings"}, "ingredients": ["1 14½-oz. can diced tomatoes", "6 6-inch flour tortillas", "12 oz. lean ground beef", "1 small onion, chopped", "1 red or green sweet pepper, chopped", "1 tsp. chili powder", "¼ tsp. ground cinnamon", "4 oz. cheddar cheese, shredded"], "steps": [{"text": "Preheat oven to 400°F. Brush a 9-inch pie plate with olive oil. Spread a large spoonful of tomatoes on the bottom of the pie plate. Arrange 4 of the tortillas on top of the tomatoes and up the sides of the plate, overlapping as necessary. Set aside."}, {"text": "In a large skillet cook beef, onion, and sweet pepper over medium-high heat until browned; drain off fat. Add chili powder and cinnamon; cook and stir 1 minute. Stir in about half the remaining tomatoes. Bring to boiling; reduce heat. Cook, uncovered, 2 minutes. Spoon over tortillas in plate. Cut remaining tortillas into large strips. Layer tortilla strips and cheese over beef mixture. Top with remaining diced tomatoes."}, {"text": "Bake, uncovered, 20 to 25 minutes or until tortillas are lightly browned. Let stand 5 minutes. Cut into wedges to serve. Top with cilantro, if desired. Makes 6 servings."}], "nutrition": "EACH SERVING 279 cal, 15 g fat, 56 mg chol, 462 mg sodium, 18 g carb, 2 g fiber, 18 g pro.", "notes": [{"type": "source", "label": "Cool Topper", "text": "Add a dollop of sour cream or guacamole."}, {"type": "source", "label": "Watch and make", "text": "See the layering and step-by-step for this recipe. BHG.com/TacoPie"}], "schema_version": 1}, {"id": "skinny-chicken-enchilada-casserole", "title": "Skinny Chicken Enchilada Casserole", "headline": null, "description": "This is a Mexican twist on your standard casserole dish.  It also doubles easily to feed larger groups by adding an additional “layer”.", "source": {"publication": "Skinny Mom (skinnymom.com)", "date": "June 13, 2012", "page": null, "author": "Teresa Johns \"Motivated Mama\"", "url": "http://skinnymom.com", "image": "Skinny Chicken Enchilada Casserole.jpeg", "original_image": "IMG_3340.jpeg", "completeness": "complete"}, "meta": {"servings": "6"}, "ingredients": ["1.5 lbs chicken – cooked and chopped or shredded", "1 can enchilada sauce", "1/2 can corn", "1/2 can black beans – rinsed", "1/2 cup chopped onions", "4 Lo-Carb Tortillas", "1.5 cups shredded cheese"], "steps": [{"text": "Pour a thin layer of enchilada sauce in the bottom of a baking dish – top with two tortillas – and then another thin layer of enchilada sauce. Use a spoon to make sure all of each tortilla is coated with sauce."}, {"text": "Evenly distribute your cooked chicken on top of the tortillas."}, {"text": "Mix together beans, corn, and rice.", "aside": "(Since this recipe takes a half can of beans and corn I usually double this mixture and use the entire can of each with 1 cup onion and freeze half to use in future “Mexican” dishes!)"}, {"text": "Spread the bean mixture over the chicken layer"}, {"text": "Layer 3/4 cup of cheese on top of chicken and beans"}, {"text": "Top with two more tortillas, and another layer of enchilada sauce."}, {"text": "", "aside": "*If you are doubling the recipe – start over with chicken, beans, cheese... then:", "unnumbered": true}, {"text": "Top with remaining cheese and bake at 350 degrees F for 30 minutes."}], "nutrition": "Servings Per Recipe: 6\nAmount Per Serving: Calories: 326; Total Fat: 13g; Total Carbs: 20g; Dietary Fiber: 7g; Protein: 36g; Sugar 3g\nWW Points Plus: 8", "notes": [{"type": "transcriber", "text": "The directions say “Mix together beans, corn, and rice,” but rice is not in the source’s ingredient list."}], "schema_version": 1}, {"id": "crunchy-salmon", "title": "Crunchy Salmon", "headline": null, "description": null, "source": {"publication": "Parents (www.parents.com) Recipe Center", "date": "© 2011 Meredith Corporation", "page": null, "author": null, "url": "www.parents.com", "image": "Crunchy Salmon.jpeg", "original_image": "IMG_3343.jpeg", "completeness": "complete"}, "meta": {"yield": "Makes: 4 servings"}, "ingredients": ["2 tablespoons honey mustard", "4 4 oz. salmon fillets", "1 can (2.8 ounces) french-fried onions", "4 cups spinach leaves"], "steps": [{"text": "Brush honey mustard on top of salmon fillets. Top with canned french-fried onions. Bake salmon on a foil-lined baking pan at 350°F for 12 to 14 minutes. Place spinach leaves in a large glass bowl and microwave 1 minute (or serve fresh). Serve salmon on top of spinach."}], "nutrition": "Servings Per Recipe 4 servingsCalories358, Total Fat (g)23, Carbohydrate (g)11, Protein (g)23, Percent Daily Values are based on a 2,000 calorie diet", "notes": [], "schema_version": 1}, {"id": "taco-casserole", "title": "Taco Casserole", "headline": "Quick-Fix Casseroles", "description": "Brown rice and fat-free refried beans create a healthier south-of-the-border dish that comes together in 30 minutes or less. Amy Dong, blogger at chewoutloud.com, says don’t let the health angle fool you—taste still reigns supremo.", "source": {"publication": "Community Table (communitytable.com), “dinner dash”", "date": null, "page": "8", "author": "Amy Dong (chewoutloud.com)", "url": "communitytable.com", "image": "Taco Casserole.jpeg", "original_image": "IMG_3344.jpeg", "completeness": "complete"}, "meta": {"servings": "6"}, "ingredients": ["2 cups cooked brown rice", "1 (15-oz) can fat-free refried beans", "1 cup salsa", "1 lb lean ground beef", "1 (1.25-oz) pkg taco seasoning", "3 Tbsp water", "¾ cup low-fat sharp cheddar cheese", "⅔ cup corn chips", "additional ¾ cup cheese", "1 (2⅓-oz) can sliced black olives, drained", "chopped green onion", "sliced avocado", "diced tomato"], "steps": [{"text": "Preheat oven to 350°F. Layer 2 cups cooked brown rice in the bottom of an 8-inch square baking dish."}, {"text": "In a microwavable bowl, combine 1 (15-oz) can fat-free refried beans and 1 cup salsa. Microwave until hot, about 2 minutes. Stir and layer over rice."}, {"text": "In a large nonstick skillet, stir together 1 lb lean ground beef, 1 (1.25-oz) pkg taco seasoning and 3 Tbsp water; cook beef through. Layer beef over beans."}, {"text": "Sprinkle on ¾ cup low-fat sharp cheddar cheese. Scatter ⅔ cup corn chips evenly over cheese, and top with additional ¾ cup cheese and 1 (2⅓-oz) can sliced black olives, drained."}, {"text": "Bake 10 minutes, until cheese is melted. Top with chopped green onion, sliced avocado and diced tomato. Serves 6"}], "nutrition": "Per serving: 407 cal, 14g fat, 56mg chol, 30g prot, 38g carbs, 2g sugar, 6g fiber, 1509mg sodium", "notes": [{"type": "source", "label": "Why it’s a winner", "text": "Minimal cook time gets this meal on the table quick. Make it even faster by assembling the night before—just leave off the corn chips until ready to bake."}, {"type": "transcriber", "text": "The source is one paragraph with no separate ingredient list. Ingredients are the source’s bolded items, word for word, and the paragraph is split into steps at sentence breaks. The “(Continued on page 10)” at the bottom belongs to the article’s second recipe, which is not on this clipping."}], "schema_version": 1}, {"id": "salmon-with-lemon-cilantro-vinaigrette", "title": "Salmon with Lemon-Cilantro Vinaigrette", "headline": "Week 4 · Monday", "description": null, "source": {"publication": null, "date": null, "page": null, "author": null, "url": null, "image": "Salmon with Lemon-Cilantro Vinaigrette.jpeg", "original_image": "IMG_3345.jpeg", "completeness": "partial-page"}, "meta": {"hands_on_time": "15 minutes", "total_time": "15 minutes", "servings": "4"}, "ingredients": ["1 10-ounce box couscous (1½ cups)", "3 tablespoons olive oil", "1 1¼-pound piece skinless salmon fillet, cut into 4 portions", "½ teaspoon paprika", "Kosher salt and black pepper", "½ cup fresh cilantro, chopped", "4 scallions, thinly sliced", "2 tablespoons fresh lemon juice"], "steps": [{"text": "Cook the couscous according to the package directions."}, {"text": "Meanwhile, heat 1 tablespoon of the oil in a large nonstick skillet over medium-high heat. Season the salmon with the paprika, ½ teaspoon salt, and ¼ teaspoon pepper and cook until opaque throughout, 3 to 4 minutes per side."}, {"text": "Meanwhile, in a small bowl, combine the cilantro, scallions, lemon juice, the remaining 2 tablespoons of oil, and ¼ teaspoon each salt and pepper. Drizzle over the salmon and couscous."}], "nutrition": null, "notes": [{"type": "transcriber", "text": "Taken from a “Week 4” meal-plan page; the publication is not named. This recipe is complete. The same page also shows the Week 4 shopping list and the start of a Tuesday recipe (“Chicken … Spinach … Mushroo…”) that is cut off at the edge, so that one is not transcribed."}], "schema_version": 1}]</script><script>{
+const BUILTIN = JSON.parse(document.getElementById('all').textContent);
+let ADDED = [];
+let ALL = [...BUILTIN];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let R = null, KEY = '';
+const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(KEY + k)) ?? d; } catch { return d; } },
+                set: (k, v) => { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch {} } };
+const gstore = { get: (k, d) => { try { return JSON.parse(localStorage.getItem('recipes:' + k)) ?? d; } catch { return d; } },
+                 set: (k, v) => { try { localStorage.setItem('recipes:' + k, JSON.stringify(v)); } catch {} } };
+let ingDone = new Set(), stepDone = new Set();
+
+const itemHtml = r => `<a class="item" href="#${esc(r.id)}"><span>${esc(r.headline || (r.source && r.source.publication) || 'Recipe')}</span><b>${esc(r.title)}</b></a>`;
+function renderList() {
+  ALL = [...BUILTIN, ...ADDED];
+  $('list').innerHTML = BUILTIN.map(itemHtml).join('');
+  $('added-wrap').hidden = !ADDED.length;
+  $('added').innerHTML = ADDED.map(itemHtml).join('');
+}
+renderList();
+
+const chipNames = [['servings','Serves'],['yield','Yield'],['prep_time','Prep'],['hands_on_time','Hands-on'],['total_time','Total']];
+const noteHtml = n => n.type === 'handwritten'
+  ? `<div class="note handwritten"><span class="lbl">✎ Handwritten on original</span><span class="t">${esc(n.text)}</span></div>`
+  : n.type === 'source' ? `<div class="note source"><span class="lbl">${esc(n.label || 'Tip')}</span>${esc(n.text)}</div>`
+  : `<div class="note transcriber"><span class="lbl">Transcription note</span>${esc(n.text)}</div>`;
+const block = (id, ic, title, badge, body, open) => `<details id="${id}" ${open ? 'open' : ''}><summary><span class="ic">${ic}</span>${title}<span class="badge">${badge}</span></summary><div class="dbody">${body}</div></details>`;
+
+function renderIngs() {
+  const html = R.ingredients.map((t,i) => `<li data-i="${i}" class="${ingDone.has(i)?'done':''}" role="checkbox" aria-checked="${ingDone.has(i)}"><span class="box"></span><span class="txt">${esc(t)}</span></li>`).join('');
+  $('ings').innerHTML = html; $('ings-peek').innerHTML = html;
+  $('ing-count').textContent = `${ingDone.size}/${R.ingredients.length}`;
+}
+function renderSteps() {
+  const numbered = R.steps.map((s,i) => [s,i]).filter(([s]) => !s.unnumbered).map(([,i]) => i);
+  const current = numbered.find(i => !stepDone.has(i));
+  $('steps').innerHTML = R.steps.map((s,i) => {
+    const cls = [s.unnumbered ? '' : 'num', stepDone.has(i) ? 'done' : '', i === current ? 'current' : ''].join(' ');
+    return `<li data-i="${i}" class="${cls}">${s.label ? `<span class="slabel">${esc(s.label)}</span>` : ''}${esc(s.text)}${s.aside ? ` <span class="aside">${esc(s.aside)}</span>` : ''}</li>`;
+  }).join('');
+  $('step-count').textContent = `${stepDone.size}/${numbered.length}`;
+}
+for (const ul of [$('ings'), $('ings-peek')]) ul.addEventListener('click', e => {
+  const li = e.target.closest('li'); if (!li) return; const i = +li.dataset.i;
+  ingDone.has(i) ? ingDone.delete(i) : ingDone.add(i); store.set('ing', [...ingDone]); renderIngs();
+});
+$('steps').addEventListener('click', e => {
+  const li = e.target.closest('li'); if (!li || !li.classList.contains('num')) return; const i = +li.dataset.i;
+  stepDone.has(i) ? stepDone.delete(i) : stepDone.add(i); store.set('step', [...stepDone]); renderSteps();
+});
+window.resetChecks = which => { (which === 'ing' ? ingDone : stepDone).clear(); store.set(which, []); renderIngs(); renderSteps(); };
+
+function setView(v) {
+  document.body.classList.remove('view-ingredients', 'view-steps'); document.body.classList.add('view-' + v);
+  $('tab-ingredients').setAttribute('aria-selected', v === 'ingredients');
+  $('tab-steps').setAttribute('aria-selected', v === 'steps');
+}
+window.show = v => { setView(v); store.set('view', v); const seg = document.querySelector('.seg'); if (seg.getBoundingClientRect().top < 70) seg.scrollIntoView({block: 'start'}); };
+window.sheet = open => $('sheetwrap').classList.toggle('open', open);
+window.fontStep = d => { const n = Math.min(26, Math.max(15, gstore.get('fs', 18) + d * 2)); gstore.set('fs', n); document.documentElement.style.setProperty('--fs', n + 'px'); };
+if (gstore.get('fs', null)) document.documentElement.style.setProperty('--fs', gstore.get('fs') + 'px');
+window.toggleDesc = () => { const c = $('desc').classList.toggle('clamp'); $('more').textContent = c ? 'Read more' : 'Show less'; };
+let lock = null;
+if (!('wakeLock' in navigator)) $('wake').style.display = 'none';
+window.toggleWake = async () => {
+  try { if (lock) { await lock.release(); lock = null; } else { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; $('wake').classList.remove('on'); }); } }
+  catch { $('wake').style.display = 'none'; }
+  $('wake').classList.toggle('on', !!lock);
+};
+window.viewer = open => $('viewer').classList.toggle('show', open);
+window.shareCard = () => { $('vimg').src = R._added ? cardImage(R) : 'cards/' + R.id + '.jpg'; viewer(true); };
+
+function openRecipe(r) {
+  R = r; KEY = 'recipe:' + r.id + ':';
+  ingDone = new Set(store.get('ing', [])); stepDone = new Set(store.get('step', []));
+  document.body.classList.remove('home');
+  $('bar-title').textContent = r.title;
+  $('kicker').textContent = r.headline || (r.source && r.source.publication) || 'Recipe';
+  $('title').textContent = r.title;
+  const d = $('desc'); d.classList.add('clamp'); $('more').textContent = 'Read more'; $('more').hidden = true;
+  if (r.description) { d.hidden = false; d.textContent = r.description; requestAnimationFrame(() => { if (d.scrollHeight > d.clientHeight + 2) $('more').hidden = false; }); }
+  else d.hidden = true;
+  $('chips').innerHTML = chipNames.filter(([k]) => r.meta && r.meta[k]).map(([k,n]) => `<span class="chip"><b>${n}</b>${esc(r.meta[k])}</span>`).join('');
+  const notes = r.notes || [];
+  const hw = notes.filter(n => n.type === 'handwritten'), tips = notes.filter(n => n.type === 'source'), tn = notes.filter(n => n.type === 'transcriber');
+  const S = r.source || {};
+  const link = S.url ? (/^https?:/.test(S.url) && !S.url.endsWith('…') ? `<a href="${esc(S.url)}" target="_blank" rel="noopener">${esc(S.url)}</a>` : esc(S.url)) : '';
+  const rows = [['Publication', esc(S.publication)], ['Author', esc(S.author)], ['Date', esc(S.date)], ['Page', esc(S.page)], ['Link', link]]
+    .filter(([,v]) => v).map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+  let ex = block('d-notes', '✎', 'Notes', hw.length ? `${hw.length} handwritten` : 'Add yours',
+    hw.map(noteHtml).join('') + `<textarea id="mynotes" placeholder="Your notes for next time…"></textarea>`, hw.length > 0);
+  if (tips.length) ex += block('d-tips', '💡', 'Tips from the source', tips.length, tips.map(noteHtml).join(''));
+  if (r.nutrition) ex += block('d-nut', '🥗', 'Nutrition', '', `<div>${esc(r.nutrition).replace(/\n/g, '<br>')}</div>`);
+  ex += block('d-src', '📖', 'Source', S.publication ? '' : 'Unnamed',
+    `<dl class="kv">${rows || '<dt>Publication</dt><dd>Not named on the original</dd>'}</dl>` + tn.map(noteHtml).join('') +
+    (r._added ? (r.source.asset_ids || []).map(id => `<img class="srcimg" loading="lazy" src="/_blob/${esc(id)}" alt="Photo of the original recipe">`).join('') +
+      `<div id="delwrap"><button class="btn" style="margin-top:12px;max-width:none;width:100%" onclick="askDelete()">Remove this recipe</button></div>`
+      : `<img class="srcimg" loading="lazy" src="originals/${esc(r.id)}.jpg" alt="Photo of the original recipe">`));
+  $('extras').innerHTML = ex;
+  const ta = $('mynotes'); ta.value = store.get('notes', ''); ta.addEventListener('input', () => store.set('notes', ta.value));
+  setView(store.get('view', 'ingredients'));
+  renderIngs(); renderSteps(); scrollTo(0, 0);
+}
+function route() {
+  const r = ALL.find(x => x.id === location.hash.slice(1));
+  sheet(false); viewer(false);
+  if (r) openRecipe(r); else { document.body.className = 'home'; $('bar-title').textContent = ''; scrollTo(0, 0); }
+}
+addEventListener('hashchange', route);
+addEventListener('scroll', () => $('appbar').classList.toggle('scrolled', scrollY > 90), { passive: true });
+
+window.toast = msg => { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 3500); };
+window.pdfThis = () => { const a = document.createElement('a'); a.href = 'pdfs/' + R.id + '.pdf'; a.download = R.title + '.pdf'; document.body.appendChild(a); a.click(); a.remove(); };
+window.shareCard = async () => {
+  const src = 'cards/' + R.id + '.jpg';
+  try {
+    const blob = await (await fetch(src)).blob();
+    const file = new File([blob], R.title + '.jpg', { type: 'image/jpeg' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: R.title }); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  $('vimg').src = src; viewer(true);
+};
+
+route();
+}
+</script></body></html>
