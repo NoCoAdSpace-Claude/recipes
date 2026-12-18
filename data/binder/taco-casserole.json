@@ -1,0 +1,64 @@
+{
+  "id": "taco-casserole",
+  "title": "Taco Casserole",
+  "headline": "Quick-Fix Casseroles",
+  "description": "Brown rice and fat-free refried beans create a healthier south-of-the-border dish that comes together in 30 minutes or less. Amy Dong, blogger at chewoutloud.com, says don’t let the health angle fool you—taste still reigns supremo.",
+  "source": {
+    "publication": "Community Table (communitytable.com), “dinner dash”",
+    "date": null,
+    "page": "8",
+    "author": "Amy Dong (chewoutloud.com)",
+    "url": "communitytable.com",
+    "image": "Taco Casserole.jpeg",
+    "original_image": "IMG_3344.jpeg",
+    "completeness": "complete"
+  },
+  "meta": {
+    "servings": "6"
+  },
+  "ingredients": [
+    "2 cups cooked brown rice",
+    "1 (15-oz) can fat-free refried beans",
+    "1 cup salsa",
+    "1 lb lean ground beef",
+    "1 (1.25-oz) pkg taco seasoning",
+    "3 Tbsp water",
+    "¾ cup low-fat sharp cheddar cheese",
+    "⅔ cup corn chips",
+    "additional ¾ cup cheese",
+    "1 (2⅓-oz) can sliced black olives, drained",
+    "chopped green onion",
+    "sliced avocado",
+    "diced tomato"
+  ],
+  "steps": [
+    {
+      "text": "Preheat oven to 350°F. Layer 2 cups cooked brown rice in the bottom of an 8-inch square baking dish."
+    },
+    {
+      "text": "In a microwavable bowl, combine 1 (15-oz) can fat-free refried beans and 1 cup salsa. Microwave until hot, about 2 minutes. Stir and layer over rice."
+    },
+    {
+      "text": "In a large nonstick skillet, stir together 1 lb lean ground beef, 1 (1.25-oz) pkg taco seasoning and 3 Tbsp water; cook beef through. Layer beef over beans."
+    },
+    {
+      "text": "Sprinkle on ¾ cup low-fat sharp cheddar cheese. Scatter ⅔ cup corn chips evenly over cheese, and top with additional ¾ cup cheese and 1 (2⅓-oz) can sliced black olives, drained."
+    },
+    {
+      "text": "Bake 10 minutes, until cheese is melted. Top with chopped green onion, sliced avocado and diced tomato. Serves 6"
+    }
+  ],
+  "nutrition": "Per serving: 407 cal, 14g fat, 56mg chol, 30g prot, 38g carbs, 2g sugar, 6g fiber, 1509mg sodium",
+  "notes": [
+    {
+      "type": "source",
+      "label": "Why it’s a winner",
+      "text": "Minimal cook time gets this meal on the table quick. Make it even faster by assembling the night before—just leave off the corn chips until ready to bake."
+    },
+    {
+      "type": "transcriber",
+      "text": "The source is one paragraph with no separate ingredient list. Ingredients are the source’s bolded items, word for word, and the paragraph is split into steps at sentence breaks. The “(Continued on page 10)” at the bottom belongs to the article’s second recipe, which is not on this clipping."
+    }
+  ],
+  "schema_version": 1
+}

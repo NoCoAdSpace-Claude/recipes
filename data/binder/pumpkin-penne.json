@@ -1,0 +1,54 @@
+{
+  "id": "pumpkin-penne",
+  "title": "Pumpkin Penne",
+  "headline": "Pump Up Your Pasta",
+  "description": "Thanks to canned pumpkin, this pasta dish gives the kiddos two servings of veggies. But keep that to yourself.",
+  "source": {
+    "publication": "Parents",
+    "date": "November 2009",
+    "page": "100",
+    "author": null,
+    "url": null,
+    "image": "Pumpkin Penne.jpeg",
+    "original_image": "IMG_3335.jpeg",
+    "completeness": "complete"
+  },
+  "meta": {
+    "yield": "Makes 6 cups"
+  },
+  "ingredients": [
+    "1 12-oz. box whole-wheat penne",
+    "1 Tbs. olive oil",
+    "1 shallot, finely chopped",
+    "1½ cups low-sodium chicken broth",
+    "½ cup fat-free evaporated milk",
+    "1 15-oz. can pumpkin",
+    "½ tsp. pumpkin-pie spice",
+    "¼ tsp. salt",
+    "¼ tsp. pepper",
+    "Fresh parsley, chopped",
+    "1½ oz. Parmesan cheese, grated"
+  ],
+  "steps": [
+    {
+      "label": "10 minutes",
+      "text": "Cook pasta according to package directions. Drain and return to pot, covering to keep warm."
+    },
+    {
+      "label": "8 minutes",
+      "text": "Meanwhile, in a saucepan, heat oil on medium. Add shallots; cook and stir until tender, about 3 minutes. Whisk in broth, evaporated milk, pumpkin, spice, salt, and pepper. Bring to a boil; reduce heat to low. Simmer, uncovered, for 4 minutes, stirring occasionally."
+    },
+    {
+      "label": "2 minutes",
+      "text": "Toss pasta with sauce. Spoon into bowls and top with parsley and cheese. Makes 6 cups."
+    }
+  ],
+  "nutrition": "Nutrition per cup 308 calories; 13g protein; 6g fat (2g sat. fat); 51g carbs; 2g fiber; 188mg calcium; 3mg iron; 287mg sodium.",
+  "notes": [
+    {
+      "type": "handwritten",
+      "text": "- mushrooms"
+    }
+  ],
+  "schema_version": 1
+}
