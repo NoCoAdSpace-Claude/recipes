@@ -202,7 +202,7 @@ $('title').textContent = R.title;
 if (R.description) { $('desc').textContent = R.description; requestAnimationFrame(() => { if ($('desc').scrollHeight > $('desc').clientHeight + 2) $('more').hidden = false; }); }
 else $('desc').remove();
 
-const chipNames = [['servings','Serves'],['yield','Yield'],['prep_time','Prep'],['hands_on_time','Hands-on'],['total_time','Total']];
+const chipNames = [['servings','Serves'],['yield','Yield'],['prep_time','Prep'],['hands_on_time','Hands-on'],['cook_time','Cook'],['total_time','Total']];
 $('chips').innerHTML = chipNames.filter(([k]) => R.meta && R.meta[k]).map(([k,n]) => `<span class="chip"><b>${n}</b>${esc(R.meta[k])}</span>`).join('');
 
 // ingredients (main list + bottom-sheet copy share the same ticks)

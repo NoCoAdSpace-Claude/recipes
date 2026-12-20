@@ -76,7 +76,7 @@ def holes():
     return "".join(f'<div class="hole" style="top:{y-0.14}in"></div>' for y in (1.25, 5.5, 9.75))
 
 def chips(meta):
-    names = [("servings", "Serves"), ("yield", "Yield"), ("prep_time", "Prep"), ("hands_on_time", "Hands-on"), ("total_time", "Total")]
+    names = [("servings", "Serves"), ("yield", "Yield"), ("prep_time", "Prep"), ("hands_on_time", "Hands-on"), ("cook_time", "Cook"), ("total_time", "Total")]
     return "".join(f'<span class="chip"><b>{n}</b>{E(meta[k])}</span>' for k, n in names if meta.get(k))
 
 def source_line(r):

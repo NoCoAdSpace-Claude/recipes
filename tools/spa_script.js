@@ -20,7 +20,7 @@ function renderList() {
 }
 renderList();
 
-const chipNames = [['servings','Serves'],['yield','Yield'],['prep_time','Prep'],['hands_on_time','Hands-on'],['total_time','Total']];
+const chipNames = [['servings','Serves'],['yield','Yield'],['prep_time','Prep'],['hands_on_time','Hands-on'],['cook_time','Cook'],['total_time','Total']];
 const noteHtml = n => n.type === 'handwritten'
   ? `<div class="note handwritten"><span class="lbl">✎ Handwritten on original</span><span class="t">${esc(n.text)}</span></div>`
   : n.type === 'source' ? `<div class="note source"><span class="lbl">${esc(n.label || 'Tip')}</span>${esc(n.text)}</div>`
