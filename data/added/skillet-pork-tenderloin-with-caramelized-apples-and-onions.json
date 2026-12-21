@@ -1,0 +1,60 @@
+{
+  "id": "skillet-pork-tenderloin-with-caramelized-apples-and-onions",
+  "title": "Skillet Pork Tenderloin with Caramelized Apples and Onions",
+  "headline": "The Perfect Fall Dinner",
+  "description": null,
+  "source": {
+    "publication": "Cooking with Driver",
+    "date": "10/24/2026",
+    "page": null,
+    "author": null,
+    "url": null,
+    "image": "Skillet Pork Tenderloin with Caramelized Apples and Onions.jpg",
+    "photos": [
+      "originals/skillet-pork-tenderloin-with-caramelized-apples-and-onions.jpg"
+    ],
+    "completeness": "complete"
+  },
+  "meta": {},
+  "ingredients": [
+    "2 Tbsp neutral oil",
+    "Salt and pepper",
+    "One large or two small pork tenderloins (about 2 lbs)",
+    "2 Tbsp butter",
+    "2 firm apples (like Honeycrisp, Braeburn, or Pink Lady), cored and diced",
+    "1 red onion, halved and thinly sliced",
+    "3/4 cup chicken stock",
+    "1/4 cup maple syrup",
+    "2 Tbsp whole grain mustard",
+    "2 Tbsp apple cider vinegar",
+    "1 Tbsp fresh rosemary, chopped",
+    "1/2 tsp salt"
+  ],
+  "steps": [
+    {
+      "text": "Heat oil in a cast iron skillet at medium-high heat until starting to smoke. Dry tenderloin(s) with a paper towel and season with salt and pepper. Add pork to heated skillet and sear tenderloin(s) until browned, about 3-4 minutes per side. Remove from skillet and set aside."
+    },
+    {
+      "text": "Lower heat to medium and melt butter in the same skillet (do not wipe it out first). Once melted, add apples and onion and saute until beginning to soften, about 5 minutes. Meanwhile, whisk together chicken stock, syrup, mustard, vinegar, rosemary, and salt, then add to pan and heat until simmering. Nestle seared tenderloin in the pan with the sauce, cover, and cook until the pork reaches an internal temperature of 140-145 degrees. Remove pork to rest for 5-10 minutes while allowing the sauce to continue to simmer and reduce. Slice pork into medallions and serve with sauce."
+    }
+  ],
+  "nutrition": null,
+  "notes": [
+    {
+      "type": "transcriber",
+      "text": "In step 2, the word \"saute\" is blurry in the photo and could be printed as \"sauce\"; \"saute\" fits the sentence."
+    },
+    {
+      "type": "source",
+      "label": "Menu",
+      "text": "Part of \"The Perfect Fall Dinner\" menu: Skillet Pork Tenderloin with Caramelized Apples and Onions, Roasted Sweet Potatoes, Shaved Brussel Sprout Salad, Pumpkin Pie Parfait, and Spiced Cider Moscow Mule."
+    },
+    {
+      "type": "transcriber",
+      "text": "Transcribed from a small, low-resolution phone photo of a printed handout (\"Cooking with Driver, The Perfect Fall Dinner, 10/24/2026\"). Text was legible but double-check quantities against the paper copy."
+    }
+  ],
+  "added_at": "2026-12-21T16:44:00Z",
+  "added_via": "photo",
+  "schema_version": 1
+}

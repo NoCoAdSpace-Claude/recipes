@@ -1,0 +1,58 @@
+{
+  "id": "shaved-brussel-sprout-salad",
+  "title": "Shaved Brussel Sprout Salad",
+  "headline": "The Perfect Fall Dinner",
+  "description": null,
+  "source": {
+    "publication": "Cooking with Driver",
+    "date": "10/24/2026",
+    "page": null,
+    "author": null,
+    "url": null,
+    "image": "Shaved Brussel Sprout Salad.jpg",
+    "photos": [
+      "originals/shaved-brussel-sprout-salad.jpg"
+    ],
+    "completeness": "complete"
+  },
+  "meta": {},
+  "ingredients": [
+    "1-1.25 lbs Brussel sprouts, thinly shaved",
+    "1/2 small red onion, thinly shaved",
+    "1 Granny Smith apple, cored and thinly shaved",
+    "3 Tbsp olive oil",
+    "2 Tbsp apple cider vinegar",
+    "1-2 Tbsp maple syrup",
+    "1 Tbsp dijon mustard",
+    "1/2 tsp salt",
+    "1/4 tsp dried thyme",
+    "1/2 cup pecan pieces",
+    "1/2 cup crumbled goat cheese",
+    "1/4 cup pomegranate arils"
+  ],
+  "steps": [
+    {
+      "text": "Whisk together olive oil, apple cider vinegar, syrup, mustard, salt, and thyme, then toss with Brussel sprouts, onion, and apple in a large bowl. Allow mixture to sit at room temperature for at least 30 minutes while Brussel sprouts soften. Then toss once again, top with pecans, goat cheese, and pomegranate and serve."
+    }
+  ],
+  "nutrition": null,
+  "notes": [
+    {
+      "type": "handwritten",
+      "label": "Title",
+      "text": "\"(Slaw)\" is written in pen after the title."
+    },
+    {
+      "type": "source",
+      "label": "Menu",
+      "text": "Part of \"The Perfect Fall Dinner\" menu: Skillet Pork Tenderloin with Caramelized Apples and Onions, Roasted Sweet Potatoes, Shaved Brussel Sprout Salad, Pumpkin Pie Parfait, and Spiced Cider Moscow Mule."
+    },
+    {
+      "type": "transcriber",
+      "text": "Transcribed from a small, low-resolution phone photo of a printed handout (\"Cooking with Driver, The Perfect Fall Dinner, 10/24/2026\"). Text was legible but double-check quantities against the paper copy."
+    }
+  ],
+  "added_at": "2026-12-21T16:42:00Z",
+  "added_via": "photo",
+  "schema_version": 1
+}

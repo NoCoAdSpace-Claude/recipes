@@ -1,0 +1,50 @@
+{
+  "id": "roasted-sweet-potatoes",
+  "title": "Roasted Sweet Potatoes",
+  "headline": "The Perfect Fall Dinner",
+  "description": null,
+  "source": {
+    "publication": "Cooking with Driver",
+    "date": "10/24/2026",
+    "page": null,
+    "author": null,
+    "url": null,
+    "image": "Roasted Sweet Potatoes.jpg",
+    "photos": [
+      "originals/roasted-sweet-potatoes.jpg"
+    ],
+    "completeness": "complete"
+  },
+  "meta": {},
+  "ingredients": [
+    "2 lbs sweet potatoes, diced",
+    "2 Tbsp oil",
+    "1 Tbsp garam masala",
+    "3/4 tsp salt",
+    "3/4 tsp cinnamon"
+  ],
+  "steps": [
+    {
+      "text": "Toss diced sweet potatoes in oil then seasonings and spread on a rimmed baking sheet in a single layer. Roast in the oven at 425 degrees for about 25-30 minutes, tossing halfway through. Serve warm."
+    }
+  ],
+  "nutrition": null,
+  "notes": [
+    {
+      "type": "handwritten",
+      "text": "\"Spread,\" is written in pen above \"rimmed baking sheet\"."
+    },
+    {
+      "type": "source",
+      "label": "Menu",
+      "text": "Part of \"The Perfect Fall Dinner\" menu: Skillet Pork Tenderloin with Caramelized Apples and Onions, Roasted Sweet Potatoes, Shaved Brussel Sprout Salad, Pumpkin Pie Parfait, and Spiced Cider Moscow Mule."
+    },
+    {
+      "type": "transcriber",
+      "text": "Transcribed from a small, low-resolution phone photo of a printed handout (\"Cooking with Driver, The Perfect Fall Dinner, 10/24/2026\"). Text was legible but double-check quantities against the paper copy."
+    }
+  ],
+  "added_at": "2026-12-21T16:43:00Z",
+  "added_via": "photo",
+  "schema_version": 1
+}

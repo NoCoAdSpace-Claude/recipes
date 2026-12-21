@@ -1,0 +1,55 @@
+{
+  "id": "pumpkin-pie-parfait",
+  "title": "Pumpkin Pie Parfait",
+  "headline": "The Perfect Fall Dinner",
+  "description": null,
+  "source": {
+    "publication": "Cooking with Driver",
+    "date": "10/24/2026",
+    "page": null,
+    "author": null,
+    "url": null,
+    "image": "Pumpkin Pie Parfait.jpg",
+    "photos": [
+      "originals/pumpkin-pie-parfait.jpg"
+    ],
+    "completeness": "complete"
+  },
+  "meta": {},
+  "ingredients": [
+    "1 can pumpkin puree",
+    "1 cup plain or vanilla greek yogurt",
+    "1/2 cup mascarpone cheese",
+    "1/4 cup maple syrup",
+    "1 Tbsp vanilla extract",
+    "1.5 tsp cinnamon",
+    "1/2 tsp nutmeg",
+    "1/4 tsp ground cloves",
+    "Optional toppings: whipped cream, chocolate chips, granola, nuts, gingersnaps, graham crackers, etc."
+  ],
+  "steps": [
+    {
+      "text": "Mix together all ingredients in a large bowl with a hand mixer until completely smooth. Allow to cool and set in the refrigerator for at least one hour (distribute into individual serving dishes first if desired). Top with optional toppings as desired and serve."
+    }
+  ],
+  "nutrition": null,
+  "notes": [
+    {
+      "type": "handwritten",
+      "label": "Pumpkin puree",
+      "text": "\"- Salt\" is written in pen next to \"1 can pumpkin puree\"."
+    },
+    {
+      "type": "source",
+      "label": "Menu",
+      "text": "Part of \"The Perfect Fall Dinner\" menu: Skillet Pork Tenderloin with Caramelized Apples and Onions, Roasted Sweet Potatoes, Shaved Brussel Sprout Salad, Pumpkin Pie Parfait, and Spiced Cider Moscow Mule."
+    },
+    {
+      "type": "transcriber",
+      "text": "Transcribed from a small, low-resolution phone photo of a printed handout (\"Cooking with Driver, The Perfect Fall Dinner, 10/24/2026\"). Text was legible but double-check quantities against the paper copy."
+    }
+  ],
+  "added_at": "2026-12-21T16:41:00Z",
+  "added_via": "photo",
+  "schema_version": 1
+}
