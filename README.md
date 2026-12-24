@@ -18,6 +18,7 @@ It now opens like an app, with its own "Recipes" icon.
 
 - Tap a recipe, then tick off **ingredients** as you gather them and **steps** as you finish them.
 - **A− / A+** makes the text smaller or bigger. The **sun** button keeps the screen on while you cook.
+- **Folders** opens the folder menu: create a folder, open one, or start from an AI suggestion. On a recipe, tick the folders it belongs in. Folders are saved on the device you make them on.
 - **Share recipe** sends the recipe card picture to Messages, Photos and so on.
 - **PDF** downloads the printable binder page. **All as PDF** on the front page gets every recipe in one file.
 - **Add a recipe** on the front page: snap a photo of a recipe, Claude reads it, and it shows up under **Added from photos** a couple of minutes later. Needs the family passcode. Setup steps are in [helper/SETUP.md](helper/SETUP.md).
@@ -30,6 +31,7 @@ It now opens like an app, with its own "Recipes" icon.
 | `add.html` | The Add a recipe page |
 | `data/binder/` | The original binder recipes |
 | `data/added/` | Recipes added from photos. Edit or delete a file here to fix or remove a recipe |
+| `data/folder-suggestions.json` | The AI suggestions in the Folders menu. Update it when recipes are added |
 | `tools/` | The builder that turns `data/` into the site |
 | `helper/` | The Add a recipe helper (Cloudflare Worker) and its setup steps |
 | `.github/workflows/build-site.yml` | Rebuilds the site automatically whenever `data/` changes |

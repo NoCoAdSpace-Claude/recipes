@@ -2,6 +2,7 @@
 
   data/binder/*.json   the original binder recipes (order in data/binder/order.json)
   data/added/*.json    recipes added from photos on the site (newest first)
+  data/folder-suggestions.json   the AI suggestions shown in the Folders menu
 
 For any recipe without a printable page yet, this renders pdfs/<id>.pdf and the
 share card cards/<id>.jpg, then refreshes pdfs/all-recipes.pdf and index.html.
@@ -114,7 +115,19 @@ script = open(f"{TPL}/spa_script.js", encoding="utf-8").read().replace("/*ADDON*
 old_img = '`<img class="srcimg" loading="lazy" src="originals/${esc(r.id)}.jpg" alt="Photo of the original recipe">`'
 assert old_img in script
 script = script.replace(old_img, '(S.photos || [`originals/${r.id}.jpg`]).map(p => `<img class="srcimg" loading="lazy" src="${esc(p)}" alt="Photo of the original recipe">`).join(\'\')')
-data = json.dumps(recipes, ensure_ascii=False).replace("</", "<\\/")
-page = head.replace("</head>", extra_css + "</head>") + '<body class="home">' + markup + f'<script type="application/json" id="all">{data}</script><script>{script}</script></body></html>'
+embed = lambda d: json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
+data = embed(recipes)
+
+# Folders: the button in the top bar, the menu, and the suggestions (minus recipes since removed).
+suggestions = [{**s, "items": [i for i in s["items"] if i in ids]} for s in load(P("data", "folder-suggestions.json"))]
+suggestions = [s for s in suggestions if s["items"]]
+folders_css, folders_js = (open(f"{TPL}/folders.{x}", encoding="utf-8").read() for x in ("css", "js"))
+extra_css += f"\n<style>\n{folders_css}</style>"
+FOLDER_BTN = '''  <button class="iconbtn" id="folderbtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="fp">
+    <span>Folders</span><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button>
+'''
+markup = markup.replace("</header>", FOLDER_BTN + "</header>", 1).replace('<section id="home" class="wrap">', '<section id="home" class="wrap"><div id="folderview"></div>')
+markup += '<div class="fp-bg" data-a="close"></div><div class="fp" id="fp" role="dialog" aria-modal="true" aria-labelledby="fp-title"></div>'
+page = head.replace("</head>", extra_css + "</head>") + '<body class="home">' + markup + f'<script type="application/json" id="all">{data}</script><script type="application/json" id="folder-suggestions">{embed(suggestions)}</script><script>{script}</script><script>\n{folders_js}</script></body></html>'
 open(P("index.html"), "w", encoding="utf-8").write(page)
 print("index.html", len(page), "bytes,", len(binder), "binder +", len(added), "added recipes")

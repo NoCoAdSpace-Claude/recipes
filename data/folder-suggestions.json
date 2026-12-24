@@ -1,0 +1,57 @@
+[
+ {
+  "id": "s-pasta",
+  "name": "Pasta night",
+  "why": "All five are built around pasta, from penne to lasagna.",
+  "items": [
+   "one-pot-zucchini-basil-pasta",
+   "pasta-with-sugar-snap-peas-feta-mint",
+   "pumpkin-penne",
+   "creamy-tomato-white-bean-pasta-bake",
+   "jims-lasagna"
+  ]
+ },
+ {
+  "id": "s-quick",
+  "name": "Ready in 45 minutes",
+  "why": "The times printed on these recipes come to 45 minutes or less.",
+  "items": [
+   "salmon-with-lemon-cilantro-vinaigrette",
+   "one-pot-zucchini-basil-pasta",
+   "pumpkin-penne",
+   "pasta-with-sugar-snap-peas-feta-mint",
+   "beef-taco-pie"
+  ]
+ },
+ {
+  "id": "s-fall",
+  "name": "Fall dinner menu",
+  "why": "These came from one menu: a main, two sides, a dessert and a drink.",
+  "items": [
+   "skillet-pork-tenderloin-with-caramelized-apples-and-onions",
+   "roasted-sweet-potatoes",
+   "shaved-brussel-sprout-salad",
+   "pumpkin-pie-parfait",
+   "spiced-cider-moscow-mule"
+  ]
+ },
+ {
+  "id": "s-mex",
+  "name": "Taco and enchilada night",
+  "why": "Tortillas, taco seasoning or enchilada sauce lead all three.",
+  "items": [
+   "taco-casserole",
+   "beef-taco-pie",
+   "skinny-chicken-enchilada-casserole"
+  ]
+ },
+ {
+  "id": "s-salmon",
+  "name": "Salmon",
+  "why": "Both use salmon fillets as the main ingredient.",
+  "items": [
+   "salmon-with-lemon-cilantro-vinaigrette",
+   "crunchy-salmon"
+  ]
+ }
+]

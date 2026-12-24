@@ -1,0 +1,62 @@
+/* ---------- folder panel: bottom sheet on phones, dropdown on tablets ---------- */
+.fp-bg{position:fixed;inset:0;background:#0006;z-index:32;opacity:0;pointer-events:none;transition:opacity .2s}
+.fp{position:fixed;left:0;right:0;bottom:0;z-index:33;max-height:86vh;max-height:86dvh;display:flex;flex-direction:column;background:var(--bg);border-radius:20px 20px 0 0;transform:translateY(105%);visibility:hidden;transition:transform .25s,visibility .25s;box-shadow:0 -8px 40px #0003}
+.fp-open .fp-bg{opacity:1;pointer-events:auto}
+.fp-open .fp{transform:none;visibility:visible}
+body.fp-open{overflow:hidden}
+.fp-head{display:flex;align-items:center;gap:4px;padding:8px 8px 4px 18px}
+.fp-head.sub{padding-left:8px}
+.fp-head h2{flex:1;min-width:0;margin:0;font:700 1.3rem/1.2 Georgia,"Times New Roman",serif;overflow-wrap:anywhere}
+.fp-body{overflow:auto;overscroll-behavior:contain;padding:4px 16px 20px}
+.fp-foot{padding:10px 16px calc(env(safe-area-inset-bottom) + 12px);border-top:1px solid var(--line);display:flex;gap:10px}
+.fp .btn{max-width:none;padding:0 14px}
+.fp-body>.btn{width:100%}
+.fp h3{margin:22px 2px 4px;font-size:1rem}
+.fp p{margin:0 2px 10px;color:var(--muted);font-size:.85rem;line-height:1.45}
+.frow{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 14px;border:0;background:var(--card);text-align:left;cursor:pointer;border-bottom:1px solid var(--line)}
+.fgroup{border-radius:16px;overflow:hidden;box-shadow:0 1px 2px #0001;margin-top:8px}
+.fgroup .frow:last-child{border-bottom:0}
+.frow .n{flex:1;min-width:0;overflow-wrap:anywhere}
+.frow b{display:block;font-size:1rem;line-height:1.3}
+.frow small{display:block;color:var(--muted);font-size:.8rem;line-height:1.4}
+.frow svg,.sug svg{flex:none;width:24px;height:24px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.frow svg.go{width:18px;height:18px;stroke:var(--muted)}
+.frow .box{margin:0}
+.frow[aria-checked=true] .box{background:var(--accent);border-color:var(--accent)}
+.frow[aria-checked=true] .box::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
+.sug{background:var(--card);border:1.5px dashed color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:16px;padding:12px 14px;margin-top:10px}
+.sug b{font-size:1rem}
+.sug .top{display:flex;gap:10px;align-items:center}
+.sug .top span{margin-left:auto;white-space:nowrap;color:var(--muted);font-size:.8rem}
+.sug p{margin:6px 0 10px}
+.sug .acts{display:flex;gap:8px}
+.sug .btn{min-height:46px;font-size:.9rem}
+.plain{min-height:46px;padding:0 12px;border:0;background:none;color:var(--muted);font-weight:600;cursor:pointer;font-size:.9rem}
+.plain.link{color:var(--accent);padding:0 2px}
+.fp label{display:block;font-weight:700;margin:6px 2px}
+.fp input{width:100%;min-height:52px;padding:0 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;margin-bottom:6px}
+.fp .err{color:var(--accent);font-weight:600}
+.fp .btn:disabled{opacity:.45;cursor:default}
+:is(.fp,#folderview,.appbar) :focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.fp h2:focus{outline:0}
+#folderview h1{overflow-wrap:anywhere}
+#folderview .homeacts{margin-top:14px}
+#home.infolder>:not(#folderview){display:none}
+#home:not(.infolder) #folderview{display:none}
+#folderview .back{color:var(--accent);padding:0;margin-top:10px}
+#folderview .none{color:var(--muted)}
+#toast{display:flex;align-items:center;gap:14px;z-index:60}
+#toast button{border:0;background:none;color:#ffb8a3;font-weight:700;min-height:44px;margin:-12px 0;cursor:pointer}
+#toast.show{pointer-events:auto}
+@media(min-width:820px){
+ .fp{left:auto;right:12px;bottom:auto;top:var(--fp-top,62px);width:420px;max-height:calc(100vh - var(--fp-top,62px) - 20px);border-radius:20px;transform:translateY(-8px);opacity:0;transition:opacity .15s,transform .15s,visibility .15s;box-shadow:0 12px 48px #0004}
+ .fp-open .fp{opacity:1}
+ .fp-bg{background:#0003}
+}
+@media(prefers-reduced-motion:reduce){.fp,.fp-bg{transition:none}}
+/* the Folders button in the top bar */
+#folderbtn{display:flex;align-items:center;gap:7px;flex:none;padding:0 12px;font-weight:700;font-size:min(.85rem,18px)}
+@media(max-width:480px){.appbar .title{visibility:hidden}} /* no room for the recipe name beside the label */
+.fp-open .fp{transition-duration:.25s,0s}      /* visible at once, so the menu can take keyboard focus */
+@media(min-width:820px){.fp-open .fp{transition-duration:.15s,.15s,0s}}
+@media(prefers-reduced-motion:reduce){.fp-open .fp{transition:none}}
