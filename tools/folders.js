@@ -24,6 +24,8 @@ const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 
 const SPARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4l1.8 5.2L18 11l-5.2 1.8L11 18l-1.8-5.2L4 11l5.2-1.8zM19 16v5M16.500 18.500h5"/></svg>';
 const GO = '<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 
+const MODE = 'recipes:homeview';     // the home screen switch: 'recipes' | 'folders'
+let mode = 'recipes'; try { mode = localStorage.getItem(MODE) === 'folders' ? 'folders' : 'recipes'; } catch {}
 let viewing = null;                 // folder shown on the home screen
 let screen = { name: 'menu' };      // panel screen: menu | edit
 const here = () => byId(location.hash.slice(1));
@@ -44,7 +46,7 @@ function menuHtml() {
     <h3>Your folders</h3>
     ${r && S.folders.length ? `<p>Tick the folders that ${esc(r.title)} belongs in. A recipe can be in more than one.</p>` : ''}
     ${rows ? `<div class="fgroup">${rows}</div>` : '<p>No folders yet. Create one above, or start with a suggestion below.</p>'}
-    <h3>AI suggestions</h3>
+    <h3 id="fp-ai">AI suggestions</h3>
     ${open.length ? `<p>${r ? 'Folders this recipe would fit in, with others like it.' : 'Not sure how to organize? These come from reading your recipes.'}</p>` : `<p>${r ? 'No other suggestions for this recipe.' : 'You have been through every suggestion.'}</p>`}
     ${open.map(s => `<div class="sug"><div class="top">${SPARK}<b>${esc(s.name)}</b><span>${count(s.items.length)}</span></div><p>${esc(s.why)}</p><div class="acts"><button class="btn" data-a="review" data-id="${s.id}" aria-label="Review ${esc(s.name)}">Review</button><button class="plain" data-a="hide" data-id="${s.id}" aria-label="Hide ${esc(s.name)}">No thanks</button></div></div>`).join('')}
     ${hidden ? '<button class="plain link" data-a="unhide">Show the ones I turned down</button>' : ''}
@@ -89,7 +91,9 @@ function done(msg, undo) {
 const ACT = {
   close: closePanel,
   menu() { screen = { name: 'menu' }; draw(true); },
-  new() { const r = here(); edit({ title: 'New folder', items: r ? [r.id] : [] }); },
+  new(from) { const r = here(); edit({ title: 'New folder', items: r ? [r.id] : [], fromHome: from === 'home' }); },
+  mode(to) { mode = to; try { localStorage.setItem(MODE, to); } catch {} drawHome(); },
+  suggest() { screen = { name: 'menu' }; openPanel(); const b = $('fp').querySelector('.fp-body'); b.scrollTop = $('fp-ai').offsetTop - b.offsetTop; },
   review(id) { const s = SUGGESTIONS.find(x => x.id === id); edit({ title: 'Suggested folder', value: s.name, why: s.why, items: s.items, from: id }); },
   hide(id) { S.hidden.push(id); save(); draw(true); },
   unhide() { S.hidden = []; save(); draw(true); },
@@ -110,7 +114,8 @@ const ACT = {
     S.folders.push({ id: 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), name, items, ...(screen.from && { from: screen.from }) });
     if (screen.from) S.used.push(screen.from);
     navigator.storage?.persist?.().catch(() => {});   // ask the browser not to clear them
-    screen = { name: 'menu' }; draw(true); done(`${name} created`);
+    if (screen.fromHome) closePanel(); else { screen = { name: 'menu' }; draw(true); }
+    done(`${name} created`);
   },
   delete() {
     const before = JSON.stringify(S), id = screen.folder, from = folder(id).from;
@@ -134,13 +139,27 @@ addEventListener('keydown', e => {
 $('folderbtn').addEventListener('click', () => { if (document.body.classList.contains('fp-open')) return closePanel(); screen = { name: 'menu' }; openPanel(); });
 addEventListener('hashchange', () => { document.body.classList.remove('fp-open'); });
 
+/* ---------- home screen: Recipes | Folders switch ---------- */
+function drawHome() {
+  const on = mode === 'folders';
+  $('home').classList.toggle('byfolder', on);
+  $('vs-recipes').setAttribute('aria-pressed', !on); $('vs-folders').setAttribute('aria-pressed', on);
+  $('vs-recipes').innerHTML = `Recipes<span class="count">${RECIPES.length}</span>`;
+  $('vs-folders').innerHTML = `Folders<span class="count">${S.folders.length}</span>`;
+  const rows = S.folders.map(f => `<button class="frow" data-a="view" data-id="${esc(f.id)}">${FOLDER}<span class="n"><b>${esc(f.name)}</b><small>${count(recipesIn(f).length)}</small></span>${GO}</button>`).join('');
+  const more = SUGGESTIONS.some(s => !S.used.includes(s.id) && !S.hidden.includes(s.id));
+  $('folderlist').innerHTML = (rows ? `<div class="fgroup">${rows}</div>` : '<p>No folders yet. Create one, or start with an AI suggestion.</p>') +
+    `<div class="flacts"><button class="btn" data-a="new" data-id="home">${PLUS}Create new folder</button>${more ? '<button class="btn" data-a="suggest">' + SPARK + 'AI suggestions</button>' : ''}</div>`;
+}
+
 /* ---------- a folder on the home screen ---------- */
 function drawFolder() {
+  drawHome();
   const f = viewing && folder(viewing);
   $('home').classList.toggle('infolder', !!f);
   if (!f) { viewing = null; return; }
   const list = recipesIn(f);
-  $('folderview').innerHTML = `<button class="plain back" data-a="all">All recipes</button><div class="kicker" style="margin-top:4px">Folder</div><h1>${esc(f.name)}</h1>
+  $('folderview').innerHTML = `<button class="plain back" data-a="all">${mode === 'folders' ? 'All folders' : 'All recipes'}</button><div class="kicker" style="margin-top:4px">Folder</div><h1>${esc(f.name)}</h1>
     <div class="homeacts"><button class="btn" data-a="edit">Edit folder</button></div>
     <div class="list">${list.map(r => `<a class="item" href="#${esc(r.id)}"><span>${esc(r.headline || (r.source && r.source.publication) || 'Recipe')}</span><b>${esc(r.title)}</b></a>`).join('') || '<p class="none">Nothing in here yet. Choose Edit folder to add recipes.</p>'}</div>`;
 }
@@ -158,4 +177,5 @@ addEventListener('storage', e => {
   if (!document.body.classList.contains('fp-open')) return;
   if (screen.folder && !folder(screen.folder)) closePanel(); else if (screen.name === 'menu') draw();
  });
+drawHome();
 }

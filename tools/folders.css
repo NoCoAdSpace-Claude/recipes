@@ -60,3 +60,16 @@ body.fp-open{overflow:hidden}
 .fp-open .fp{transition-duration:.25s,0s}      /* visible at once, so the menu can take keyboard focus */
 @media(min-width:820px){.fp-open .fp{transition-duration:.15s,.15s,0s}}
 @media(prefers-reduced-motion:reduce){.fp-open .fp{transition:none}}
+/* ---------- home screen: Recipes | Folders switch ---------- */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 14px;background:var(--line);border-radius:14px}
+.vs button{min-height:44px;padding:0 6px;border:0;border-radius:11px;background:transparent;font-weight:700;cursor:pointer}
+.vs button[aria-pressed=true]{background:var(--card);color:var(--accent);box-shadow:0 1px 3px #0002}
+.vs .count{font-weight:500;color:var(--muted);font-size:.8rem;margin-left:6px}
+#home.byfolder :is(#list,#added-wrap),#home:not(.byfolder) #folderlist{display:none}
+#folderlist{margin-bottom:40px}
+#folderlist .frow{min-height:66px}
+#folderlist p{color:var(--muted)}
+.flacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.flacts .btn{flex:1 1 200px;max-width:none}
+:is(.vs,#folderlist) :focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+@media(min-width:820px){.vs{max-width:420px}}
