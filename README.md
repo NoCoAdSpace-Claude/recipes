@@ -18,6 +18,7 @@ It now opens like an app, with its own "Recipes" icon.
 
 - Tap a recipe, then tick off **ingredients** as you gather them and **steps** as you finish them.
 - **A− / A+** makes the text smaller or bigger. The **sun** button keeps the screen on while you cook.
+- **Recipes | Folders** on the front page switches the list between every recipe and your folders.
 - **Folders** opens the folder menu: create a folder, open one, or start from an AI suggestion. On a recipe, tick the folders it belongs in. Folders are saved on the device you make them on.
 - **Share recipe** sends the recipe card picture to Messages, Photos and so on.
 - **PDF** downloads the printable binder page. **All as PDF** on the front page gets every recipe in one file.
