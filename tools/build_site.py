@@ -127,6 +127,11 @@ FOLDER_BTN = '''  <button class="iconbtn" id="folderbtn" aria-haspopup="dialog" 
     <span>Folders</span><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button>
 '''
 markup = markup.replace("</header>", FOLDER_BTN + "</header>", 1).replace('<section id="home" class="wrap">', '<section id="home" class="wrap"><div id="folderview"></div>')
+SWITCH = '''<div class="vs" role="group" aria-label="Show"><button id="vs-recipes" data-a="mode" data-id="recipes">Recipes</button><button id="vs-folders" data-a="mode" data-id="folders">Folders</button></div>
+<div id="folderlist"></div>
+'''
+assert markup.count('<div id="added-wrap"') == 1
+markup = markup.replace('<div id="added-wrap"', SWITCH + '<div id="added-wrap"')
 markup += '<div class="fp-bg" data-a="close"></div><div class="fp" id="fp" role="dialog" aria-modal="true" aria-labelledby="fp-title"></div>'
 page = head.replace("</head>", extra_css + "</head>") + '<body class="home">' + markup + f'<script type="application/json" id="all">{data}</script><script type="application/json" id="folder-suggestions">{embed(suggestions)}</script><script>{script}</script><script>\n{folders_js}</script></body></html>'
 open(P("index.html"), "w", encoding="utf-8").write(page)
